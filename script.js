@@ -1,27 +1,42 @@
 document.addEventListener("DOMContentLoaded", () => {
-    faq();
-})
+  initFaqClickEvent();
+});
 
+const initFaqClickEvent = () => {
+  const faqHeadlines = document.querySelectorAll(".faq h3");
+  const faqs = document.querySelectorAll(".faq");
 
-const faq = () => {
-    const triggers = document.querySelectorAll(".faq h3");
-    const containers = document.querySelectorAll(".faq p");
-
-    triggers.forEach(trigger => {
-        trigger.addEventListener("click", () => {
-            const container = trigger.nextElementSibling;
-            
-            containers.forEach(single => {
-                if(single !== container) {
-                    single.classList.remove("active");
-                }
-            })
-
-            if(container.classList.contains("active")) {
-                container.classList.remove("active");
-            } else {
-                container.classList.add("active");
-            }
-        });
+  faqHeadlines.forEach((faqHeadline) => {
+    faqHeadline.addEventListener("click", () => {
+      faqClickEvent(faqs, faqHeadline);
     });
+  });
 };
+
+const removeActiveClass = (faqs, selectedFaq) => {
+      faqs.forEach((singleFaq) => {
+        const singleFaqIsNotSelected = singleFaq !== selectedFaq;
+        if (singleFaqIsNotSelected) {
+          singleFaq.classList.remove("active");
+        }
+    });
+}
+
+const toggleActiveClass = selectedFaq => {
+    const selectedFaqHasClassActive = selectedFaq.classList.contains("active");
+
+      if (selectedFaqHasClassActive) {
+        selectedFaq.classList.remove("active");
+      } else {
+        selectedFaq.classList.add("active");
+      }
+}
+
+const getSelectedFaq = faqHeadline => {
+      return faqHeadline.parentElement;
+}
+
+const faqClickEvent = (faqs, faqHeadline) => {
+    removeActiveClass(faqs, getSelectedFaq (faqHeadline));
+    toggleActiveClass(getSelectedFaq (faqHeadline));
+}
