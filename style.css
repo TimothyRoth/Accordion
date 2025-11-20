@@ -1,3 +1,4 @@
+
 html {
     scroll-behavior: smooth;
     box-sizing: border-box;
@@ -22,18 +23,65 @@ body {
     flex-direction: column;
     gap: 20px;
 
+
     .faq {
+        max-width: 500px;
+
         h3 {
             cursor: pointer;
+            transition: font-size 0.2s ease;
+            /*width: 390px;*/
+            width: 100%;
+            height: 30px;
+            border-radius: 10px;
+            display: flex;
+            padding-left: 10px;
+            align-items: center;
+            background-color: rgb(199, 199, 197);
+
+
+            /* &:hover {
+                transform: scale(1.03);
+                font-size: 20px;
+            } */
+
+            .icon {
+                margin-left: auto;
+                margin-right: 10px;
+                transition: transform 0.3s ease;
+            }
+
         }
 
         p {
-            display: none; /* nicht sichtbar */
+            overflow: hidden;
+            opacity: 0;
+            max-height: 0;
+            width: calc(100% - 40px);
+            border: 4px solid rgb(134, 133, 133);
+            border-radius: 20px;
+            transform: translateY(-5px);
+            transition: opacity 0.3s ease,
+                max-height 0.3s ease,
+                transform 0.5s ease;
+        }
 
-            &.active {
-                display: block; /* sichtbar */
+        &.active {
+        p {
+            opacity: 10;
+            background-color: rgb(213, 213, 215);
+            max-height: 200px;
+            /*max-width: 300px;*/
+            padding: 10px 20px;
+            transform: translateY(0);
+        }
+
+        h3 {
+            .icon {
+                    transform: rotate(180deg);
             }
         }
+    }
 
     }
 }
